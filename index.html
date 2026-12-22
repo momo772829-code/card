@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gedo Fer3oon — Business Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 55%, #020617 100%);
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      color: #f8fafc;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    .avatar {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .subtitle {
+      margin: 0 0 24px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+    .links {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+    .btn-fb {
+      background: #1877F2;
+      box-shadow: 0 8px 20px rgba(24, 119, 242, 0.25);
+    }
+    .btn-ig {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      box-shadow: 0 8px 20px rgba(220, 39, 67, 0.25);
+    }
+    .btn-tt {
+      background: #111827;
+      border: 1px solid #334155;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .copy-btn {
+      width: 100%;
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px dashed rgba(148, 163, 184, 0.4);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .copy-btn:hover {
+      background: rgba(148, 163, 184, 0.12);
+      color: #ffffff;
+    }
+    .qr-box {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .qr-box p {
+      margin: 0 0 10px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .qr-box img {
+      width: 140px;
+      height: 140px;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="avatar">GF</div>
+    <h1>Gedo Fer3oon</h1>
+    <p class="subtitle">روابط التواصل المباشرة</p>
+
+    <div class="links">
+      <a class="btn btn-fb" href="https://www.facebook.com/share/1A73J3gmzp/?mibextid=wwXIfr" target="_blank" rel="noopener">
+        فيسبوك (Facebook)
+      </a>
+      <a class="btn btn-ig" href="https://www.instagram.com/gedo_fer3oon?dmpr=c3F0cnJnNjg0cGZv&utm_source=qr" target="_blank" rel="noopener">
+        إنستغرام (Instagram)
+      </a>
+      <a class="btn btn-tt" href="https://www.tiktok.com/@1_gedo_fer3on?_r=1&_t=ZS-9CPoPAk3L0O" target="_blank" rel="noopener">
+        تيك توك (TikTok)
+      </a>
+    </div>
+
+    <button class="copy-btn" id="copyBtn" type="button">نسخ رابط الكارت</button>
+
+    <div class="qr-box" id="qrBox" style="display: none;">
+      <p>امسح الكود لفتح الكارت من أي هاتف</p>
+      <img id="qrImg" alt="QR Code" />
+    </div>
+  </main>
+
+  <script>
+    const copyBtn = document.getElementById('copyBtn');
+    const qrBox = document.getElementById('qrBox');
+    const qrImg = document.getElementById('qrImg');
+    const currentUrl = window.location.href;
+
+    if (currentUrl.startsWith('http://') || currentUrl.startsWith('https://')) {
+      qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=' + encodeURIComponent(currentUrl);
+      qrBox.style.display = 'block';
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(currentUrl);
+        copyBtn.textContent = 'تم نسخ الرابط بنجاح';
+        setTimeout(() => copyBtn.textContent = 'نسخ رابط الكارت', 2000);
+      } catch (e) {
+        copyBtn.textContent = 'انسخ الرابط من شريط العنوان';
+      }
+    });
+  </script>
+</body>
+</html>
